@@ -118,5 +118,3 @@ plainly when two screens are at parity, but a human should confirm
 high-severity findings before filing them as tickets.
 
 ---
-
-Built with [Claude](https://claude.com).

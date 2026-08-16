@@ -22,8 +22,7 @@ real time.
 
 Parity Scope lets a tester upload two screenshots — one from the Legacy UI,
 one from the New UI, of the same screen — and uses a vision-capable AI model
-(served via OpenRouter)
-capabilities to compare them automatically. It returns:
+(served via OpenRouter) to compare them automatically. It returns:
 
 - An overall **match score** and plain-English summary
 - A list of findings, each categorized as:
@@ -46,9 +45,10 @@ a few seconds of AI analysis.
 
 - **Next.js 14** (App Router) + **TypeScript**
 - **Tailwind CSS** for styling
-- **OpenRouter API** (default model: `google/gemini-2.0-flash-exp:free`, a free
-  vision-capable model — swap via the `OPENROUTER_MODEL` env var), called
-  server-side via a Next.js Route Handler — the API key never reaches the browser
+- **OpenRouter API** (default: a chain of free vision-capable models, e.g.
+  `google/gemma-4-31b-it:free`, with automatic fallback — configurable via
+  the `OPENROUTER_MODEL` env var), called server-side via a Next.js Route
+  Handler — the API key never reaches the browser
 - No database — everything runs in a single request/response cycle
 - Deployed on **Vercel**
 
@@ -75,39 +75,26 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Demo
 
-**Live URL:** _add your Vercel deployment link here after deploying, e.g._
-`https://parity-scope.vercel.app`
+**Live URL:** https://parity-scope.vercel.app
 
 ## Screenshots
 
 | Upload Screen | Findings View | Jira Export |
 |---|---|---|
-| ![Upload screen](./screenshots/01-upload.png) | ![Findings view](./screenshots/02-findings.png) | ![Jira export](./screenshots/03-jira-export.png) |
-
-> **Before submitting:** run `npm run dev`, open `http://localhost:3000` (or use the
-> live Vercel deployment), upload two sample screenshots, run a comparison, and
-> save screenshots as:
-> - `screenshots/01-upload.png` — the two Legacy/New UI dropzones
-> - `screenshots/02-findings.png` — match score + finding cards after a comparison
-> - `screenshots/03-jira-export.png` — the "Copy Jira" markdown output for one finding
->
-> Then `git add screenshots/ && git commit -m "Add screenshots" && git push`
-> **before** the deadline. Screenshots must be actual image files committed to
-> the repo — this table won't render until they're in place.
+| ![Parity Scope app](./screenshots/01_Main_Parity_Scope.jpg) | ![Findings view](./screenshots/1_Run_Comparision.jpg) | ![Jira export](./screenshots/1_jira-export_click_Copy_Jira_Details_in_Notepad.jpg) |
 
 ---
 
 ## Project Structure
 
-```
 app/
-  page.tsx              # Upload UI + results display
-  layout.tsx            # Root layout, metadata
-  globals.css           # Base styles
-  api/compare/route.ts  # Server route — calls the OpenRouter API with both images
+page.tsx # Upload UI + results display
+layout.tsx # Root layout, metadata
+globals.css # Base styles
+api/compare/route.ts # Server route — calls the OpenRouter API with both images
 lib/
-  types.ts              # Shared TypeScript types
-```
+types.ts # Shared TypeScript types
+
 
 ## Notes on Accuracy
 

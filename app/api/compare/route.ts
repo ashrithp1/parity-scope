@@ -7,7 +7,7 @@ export const maxDuration = 60;
 // Any OpenRouter vision-capable model works here. Free-tier options include
 // "google/gemini-2.0-flash-exp:free" and "meta-llama/llama-3.2-11b-vision-instruct:free".
 // Override via the OPENROUTER_MODEL env var without touching code.
-const DEFAULT_MODEL = "google/gemini-2.0-flash-exp:free";
+const DEFAULT_MODEL = "google/gemma-4-31b-it:free";
 
 const SYSTEM_PROMPT = `You are a senior QA analyst performing Legacy UI vs New UI parity regression testing,
 in the style of a rigorous manual QA engineer comparing two application screenshots pixel-by-pixel.

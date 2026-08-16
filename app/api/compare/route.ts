@@ -4,10 +4,16 @@ import type { CompareRequestBody, CompareResponse, Finding } from "@/lib/types";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-// Any OpenRouter vision-capable model works here. Free-tier options include
-// "google/gemini-2.0-flash-exp:free" and "meta-llama/llama-3.2-11b-vision-instruct:free".
-// Override via the OPENROUTER_MODEL env var without touching code.
-const DEFAULT_MODEL = "google/gemma-4-31b-it:free";
+// Any OpenRouter vision-capable model works here. As of Aug 2026, solid free options include
+// "google/gemma-4-31b-it:free" and "google/gemma-4-26b-a4b-it:free".
+// We try several in order — OpenRouter automatically falls back to the next
+// one if the first is rate-limited or unavailable. Override the whole list
+// via the OPENROUTER_MODEL env var (comma-separated) without touching code.
+const DEFAULT_MODELS = [
+  "google/gemma-4-31b-it:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+];
 
 const SYSTEM_PROMPT = `You are a senior QA analyst performing Legacy UI vs New UI parity regression testing,
 in the style of a rigorous manual QA engineer comparing two application screenshots pixel-by-pixel.
@@ -87,7 +93,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const model = process.env.OPENROUTER_MODEL || DEFAULT_MODEL;
+    const models = process.env.OPENROUTER_MODEL
+      ? process.env.OPENROUTER_MODEL.split(",").map((m) => m.trim())
+      : DEFAULT_MODELS;
 
     const userContent: any[] = [
       {
@@ -111,7 +119,8 @@ export async function POST(req: NextRequest) {
         "X-Title": "Parity Scope"
       },
       body: JSON.stringify({
-        model,
+        model: models[0],
+        models,
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user", content: userContent }
